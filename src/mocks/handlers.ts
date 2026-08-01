@@ -1,5 +1,5 @@
-import { ServiceRequest, ServiceRequestPage } from '@/modules/requests/@types/requests.types';
 import { http, HttpResponse } from 'msw';
+import type { ServiceRequest, ServiceRequestPage } from '../modules/requests/requests.types';
 
 // Mock data mirrors the examples in frontend-challenge-api_openapi.yaml.
 // TODO: expand with more fixtures and cover error paths (400/401/403/

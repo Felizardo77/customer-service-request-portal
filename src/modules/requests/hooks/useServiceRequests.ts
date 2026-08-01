@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
-import { listServiceRequests } from '../@types/requests.services';
-import type { ListServiceRequestsParams } from '../@types/requests.types';
+import { listServiceRequests } from '../requests.services';
+import type { ListServiceRequestsParams } from '../requests.types';
 
 export function useServiceRequests(params: ListServiceRequestsParams) {
   return useQuery({

@@ -1,5 +1,6 @@
 import { useAuth } from 'react-oidc-context';
 import { Link } from 'react-router-dom';
+import { auth0Logout } from '../../auth/oidcConfig';
 
 export function AppHeader() {
   const auth = useAuth();
@@ -20,7 +21,7 @@ export function AppHeader() {
         <div className="flex items-center gap-3 text-sm text-slate-600">
           <span>{auth.user?.profile.name ?? auth.user?.profile.email}</span>
           <button
-            onClick={() => auth.removeUser()}
+            onClick={() => auth0Logout()}
             className="rounded-md border border-slate-300 px-3 py-1 hover:bg-slate-50"
           >
             Sair

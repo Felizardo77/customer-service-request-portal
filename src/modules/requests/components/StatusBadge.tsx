@@ -1,4 +1,4 @@
-import type { ServiceRequestStatus } from '../@types/requests.types';
+import type { ServiceRequestStatus } from '../requests.types';
 
 const LABELS: Record<ServiceRequestStatus, string> = {
   OPEN: 'Aberto',

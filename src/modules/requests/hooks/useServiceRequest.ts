@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { getServiceRequest } from '../@types/requests.services';
+import { getServiceRequest } from '../requests.services';
 
 export function useServiceRequest(requestId: string | undefined) {
   return useQuery({

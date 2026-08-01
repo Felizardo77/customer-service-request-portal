@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { createServiceRequest } from '../@types/requests.services';
+import { createServiceRequest } from '../requests.services';
 
 export function useCreateServiceRequest() {
   const queryClient = useQueryClient();

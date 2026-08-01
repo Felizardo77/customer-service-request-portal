@@ -1,22 +1,13 @@
-import axios, { AxiosError } from "axios";
-import toast from "react-hot-toast";
-import { ErrorFormatter } from "../api/formatters/errorFormatter";
+import axios from 'axios';
 
-const apiClient = axios.create({
+// TODO: wire this up to the OIDC access token once the auth flow is in
+// place, e.g. via an axios request interceptor that reads
+// `auth.user?.access_token` from react-oidc-context and sets the
+// Authorization header. Also handle 401 (redirect to sign-in) and
+// surface ProblemDetails (RFC 7807) bodies from failed requests.
+export const apiClient = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
   headers: {
-    "Content-Type": "application/json",
+    'Content-Type': 'application/json',
   },
 });
-
-apiClient.interceptors.response.use(
-  (res) => res,
-  (error: AxiosError) => {
-    const message = ErrorFormatter.format(error);
-    toast.error(message, { id: message });
-
-    return Promise.reject(error);
-  },
-);
-
-export default apiClient;

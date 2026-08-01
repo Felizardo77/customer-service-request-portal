@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { updateServiceRequestStatus } from '../@types/requests.services';
-import type { UpdateServiceRequestStatusPayload } from '../@types/requests.types';
+import { updateServiceRequestStatus } from '../requests.services';
+import type { UpdateServiceRequestStatusPayload } from '../requests.types';
 
 export function useUpdateServiceRequestStatus(requestId: string) {
   const queryClient = useQueryClient();
