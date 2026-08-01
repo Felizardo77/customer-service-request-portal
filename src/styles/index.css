@@ -1,3 +1,107 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+/* Hubot Sans (github/hubot-sans, licença OFL) — ficheiros self-hosted em public/fonts */
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/HubotSans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/HubotSans-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/HubotSans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Hubot Sans';
+  src: url('/fonts/HubotSans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --background: oklch(0.98 0.004 250);
+  --foreground: oklch(0.15 0.02 255);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.02 255);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 255);
+
+  /* PRIMARY (azul) */
+  --primary: oklch(0.55 0.18 258);
+  --primary-foreground: oklch(0.98 0.005 250);
+
+  --secondary: oklch(0.95 0.01 250);
+  --secondary-foreground: oklch(0.2 0.02 255);
+
+  --muted: oklch(0.95 0.01 250);
+  --muted-foreground: oklch(0.5 0.02 255);
+
+  --accent: oklch(0.88 0.07 230);
+  --accent-foreground: oklch(0.15 0.02 255);
+
+  --destructive: oklch(0.6 0.25 30);
+  --success: rgb(0, 144, 0);
+
+  --border: oklch(0.9 0.01 250);
+  --input: oklch(0.9 0.01 250);
+  --ring: oklch(0.6 0.15 258);
+
+  --radius: 0.625rem;
+}
+
+/* Tailwind v4: regista os tokens do :root como utilities (bg-primary,
+   text-foreground, border-border, etc.) e como CSS vars com prefixo. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --font-sans: 'Hubot Sans', ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}

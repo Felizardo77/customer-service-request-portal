@@ -1,5 +1,5 @@
 import { AppRoutes } from './routes/AppRoutes';
-import { AppHeader } from './shared/components/AppHeader';
+import { AppHeader } from './shared/components/layout/AppHeader/AppHeader';
 
 export default function App() {
   return (

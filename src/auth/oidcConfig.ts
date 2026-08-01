@@ -16,17 +16,23 @@ export const oidcConfig: AuthProviderProps = {
 /**
  * Auth0's logout endpoint isn't fully OIDC-standard: instead of a plain
  * `post_logout_redirect_uri` it expects `client_id` + `returnTo` as query
- * params on `/v2/logout`. Call this instead of `auth.removeUser()` when
- * the provider is Auth0. Fully standards-compliant providers (Keycloak,
+ * params on `/v2/logout`. Fully standards-compliant providers (Keycloak,
  * etc.) can just use the default `auth.signoutRedirect()` from
  * react-oidc-context instead.
+ *
+ * IMPORTANT: this only clears Auth0's *own* session. It does NOT clear
+ * the local user/tokens react-oidc-context stored in sessionStorage —
+ * that's why a naive `window.location.href = logoutUrl` alone leaves
+ * the app still "logged in" when Auth0 redirects back. Call
+ * `auth.removeUser()` first (see AppHeader) to clear the local session,
+ * then redirect here to also clear Auth0's session.
  */
-export function auth0Logout() {
+export function buildAuth0LogoutUrl() {
   const returnTo = window.location.origin;
   const logoutUrl = new URL(`${import.meta.env.VITE_OIDC_AUTHORITY}/v2/logout`);
   logoutUrl.searchParams.set('client_id', import.meta.env.VITE_OIDC_CLIENT_ID);
   logoutUrl.searchParams.set('returnTo', returnTo);
-  window.location.href = logoutUrl.toString();
+  return logoutUrl.toString();
 }
 
 
