@@ -30,20 +30,19 @@ export function AppHeader() {
 
         {/* Shortcuts Actions */}
         <Link to="/" className="hover:text-primary flex items-center gap-3">
-          <CiBoxList /> Pedidos
+          <CiBoxList /> Service Requests
         </Link>
-        
+
         {auth.isAuthenticated && (
           <Link
             to="/requests/new"
             className="hover:text-primary flex items-center gap-3"
           >
-            <FaPlus /> Novo pedido
+            <FaPlus /> New request
           </Link>
         )}
-
       </nav>
-      
+
       {/* Logout button and user avatar */}
       {auth.isAuthenticated && (
         <div className="flex items-center gap-3 text-sm text-slate-600">
@@ -66,12 +65,12 @@ export function AppHeader() {
             className={
               "bg-none bg-transparent h-fit hover:bg-transparent hover:text-primary"
             }
+            title="Sign out"
           >
-            <IoExit /> Sair
+            <IoExit /> <span className="hidden sm:block">Sign out</span>
           </AppButton>
         </div>
       )}
-
     </header>
   );
 }

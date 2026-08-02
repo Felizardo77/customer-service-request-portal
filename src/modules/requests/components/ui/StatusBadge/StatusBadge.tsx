@@ -1,13 +1,12 @@
-import type { ServiceRequestStatus } from '../requests.types';
+import { ServiceRequestStatus } from "../../../@types/requests.types";
 
 const LABELS: Record<ServiceRequestStatus, string> = {
-  OPEN: 'Aberto',
-  IN_PROGRESS: 'Em progresso',
-  RESOLVED: 'Resolvido',
-  CLOSED: 'Fechado',
+  OPEN: 'Open',
+  IN_PROGRESS: 'In progress',
+  RESOLVED: 'Resolved',
+  CLOSED: 'Closed',
 };
 
-// Cores por status — TODO: ajustar à paleta final do design.
 const COLORS: Record<ServiceRequestStatus, string> = {
   OPEN: 'bg-blue-100 text-blue-800',
   IN_PROGRESS: 'bg-amber-100 text-amber-800',

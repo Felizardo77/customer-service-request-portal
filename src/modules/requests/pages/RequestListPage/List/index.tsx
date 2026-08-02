@@ -6,19 +6,19 @@ import { Skeleton } from "@/shared/shadcn/components/ui/skeleton";
 import { ServiceRequestsColumns } from "./Columns/RequestListColumns";
 import { ListMetadata } from "@/shared/@types/ListMetadata";
 
-interface RequestsListProps {
+interface ServiceRequestsListProps {
   requests: ServiceRequest[];
   isLoading?: boolean;
   meta ?: ListMetadata;
   onPageChange: (page: number) => void;
 }
 
-export default function RequestsList({
+export default function ServiceRequestsList({
   requests,
   isLoading,
   onPageChange,
   meta,
-}: RequestsListProps) {
+}: ServiceRequestsListProps) {
   if (isLoading) {
     return (
       <div className="flex justify-center">
