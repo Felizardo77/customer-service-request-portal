@@ -1,10 +1,7 @@
+import { ServicesRequestsFilterParams } from "@/modules/requests/@types/FilterParams";
 import { ServiceRequest } from "@/modules/requests/@types/requests.types";
-import { ListServiceRequestsQuery } from "@/modules/requests/schemas/input/listServiceRequestsQuerySchema";
 
-// Olny filter params
-type FilterParams = Pick<ListServiceRequestsQuery, "search" | "status" | "priority">;
-
-export function filterRequests(requests: ServiceRequest[], filters: FilterParams): ServiceRequest[] {
+export function filterRequests(requests: ServiceRequest[], filters: ServicesRequestsFilterParams): ServiceRequest[] {
   const { search, status, priority } = filters;
   let result = [...requests];
 

@@ -1,6 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { useServiceRequest } from '../hooks/useServiceRequest';
-import { StatusBadge } from '../components/StatusBadge';
+import { StatusBadge } from '../components/ui/StatusBadge/StatusBadge';
 
 // TODO: add the status-update UI here, calling
 // useUpdateServiceRequestStatus and handling 409 (version conflict) /

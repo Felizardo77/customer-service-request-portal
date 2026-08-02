@@ -4,7 +4,10 @@ import { Checkbox } from "@/shared/shadcn/components/ui/checkbox";
 import { ColumnDef } from "@tanstack/react-table";
 import { GoArrowDown, GoArrowUp } from "react-icons/go";
 import ServiceRequestActions from "../Actions";
-import { StatusBadge } from "@/modules/requests/components/StatusBadge";
+import { StatusBadge } from "@/modules/requests/components/ui/StatusBadge/StatusBadge";
+import { format } from "date-fns";
+import { pt } from "date-fns/locale";
+import { PriorityBadge } from "@/modules/requests/components/ui/PriorityBadge";
 
 export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   // Selection Column
@@ -38,7 +41,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.title || "",
     id: "title",
-    meta: { label: "Título" },
+    meta: { label: "Title" },
     header: ({ column }) => {
       return (
         <Button
@@ -46,7 +49,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Título
+          Title
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -66,7 +69,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.requesterName || "",
     id: "requesterName",
-    meta: { label: "Cliente" },
+    meta: { label: "Client" },
     header: ({ column }) => {
       return (
         <Button
@@ -74,7 +77,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Cliente
+          Client
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -94,7 +97,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.category || "",
     id: "category",
-    meta: { label: "Categoria" },
+    meta: { label: "Category" },
     header: ({ column }) => {
       return (
         <Button
@@ -102,7 +105,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Categoria
+          Category
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -118,12 +121,28 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
     ),
   },
 
-  // Status column
+  // Priority column
   {
     accessorFn: (row) => row?.priority || "",
+    id: "priority",
+    meta: { label: "Priority" },
+    header: "Priority",
+    cell: ({ row }) => {
+      const priority = row.original?.priority;
+      return (
+        <div className="font-medium text-left whitespace-nowrap px-2">
+          <PriorityBadge priority={priority} />
+        </div>
+      );
+    },
+  },
+
+  // Status column
+  {
+    accessorFn: (row) => row?.status || "",
     id: "status",
-    meta: { label: "Estado" },
-    header: "Estado",
+    meta: { label: "status" },
+    header: "Status",
     cell: ({ row }) => {
       const status = row.original?.status;
       return (
@@ -138,7 +157,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.createdAt || "",
     id: "createdAt",
-    meta: { label: "Criado em" },
+    meta: { label: "Created at" },
     header: ({ column }) => {
       return (
         <Button
@@ -146,7 +165,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Criado em
+          Created at
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -159,7 +178,9 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
       const createdAt = row.original?.createdAt;
       return (
         <div className="font-medium text-left whitespace-nowrap px-2">
-          {createdAt}
+          {format(createdAt, "dd/MM/yyyy", {
+            locale: pt,
+          })}
         </div>
       );
     },

@@ -1,19 +1,43 @@
+import { useState, useEffect } from "react";
 import GlobalErrorState from "@/shared/components/ui/States/GlobalErrorState";
 import GlobalEmptyState from "@/shared/components/ui/States/GlobalEmptyState";
 import { useServiceRequests } from "../../hooks/useServiceRequests";
-import RequestsList from "./List";
 import { useSearchParams } from "react-router-dom";
 import {
   ListServiceRequestsParams,
   ServiceRequestPriority,
   ServiceRequestStatus,
 } from "../../@types/requests.types";
+import ServiceRequestsList from "./List";
+import ServiceRequestsPageHeader from "./Header";
+import { useDebounce } from "@/shared/hooks/useDebounce";
+import { Spinner } from "@/shared/shadcn/components/ui/spinner";
 
 export function RequestsListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const page = Number(searchParams.get("page") ?? "1");
 
-  const { data, meta, isLoading, isError, error } =
+  const [searchInput, setSearchInput] = useState(
+    () => searchParams.get("search") ?? "",
+  );
+  const debouncedSearch = useDebounce(searchInput, 400);
+
+  useEffect(() => {
+    const current = searchParams.get("search") ?? "";
+    if (debouncedSearch === current) return;
+
+    const next = new URLSearchParams(searchParams);
+    if (debouncedSearch) {
+      next.set("search", debouncedSearch);
+    } else {
+      next.delete("search");
+    }
+    next.delete("page");
+    setSearchParams(next, { replace: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debouncedSearch]);
+
+  const { data, meta, isLoading, isFetching, isError, error } =
     useServiceRequests({
       page,
       pageSize: 10,
@@ -27,43 +51,49 @@ export function RequestsListPage() {
         "-createdAt",
     });
 
-  if (isLoading) return <p role="status">A carregar pedidos…</p>;
-
-  if (isError) {
-    return (
-      <GlobalErrorState
-        onReload={() => window.location.reload()}
-        stateText={
-          <p role="alert" className="text-foreground">
-            Não foi possível carregar os pedidos: {(error as Error).message}
-          </p>
-        }
-      />
-    );
-  }
-
   function handlePageChange(newPageIndex: number) {
     const next = new URLSearchParams(searchParams);
     next.set("page", String(newPageIndex));
     setSearchParams(next);
   }
 
-  if (!data || data.length === 0) {
-    return <GlobalEmptyState />;
-  }
-
   return (
     <section>
       <h1 className="mb-4 text-xl font-semibold text-slate-900">
-        Pedidos de assistência
+        Services Requests
       </h1>
 
-      <RequestsList
-        requests={data}
-        isLoading={isLoading}
-        meta={meta}
-        onPageChange={handlePageChange}
+      <ServiceRequestsPageHeader
+        onSearchChange={setSearchInput}
+        searchValue={searchInput}
       />
+
+      {isLoading ? (
+        <span
+          role="status"
+          className="min-h-screen flex justify-center items-center"
+        >
+          <Spinner />
+        </span>
+      ) : isError ? (
+        <GlobalErrorState
+          onReload={() => window.location.reload()}
+          stateText={
+            <p role="alert" className="text-foreground">
+              Não foi possível carregar os pedidos: {(error as Error).message}
+            </p>
+          }
+        />
+      ) : !data || data.length === 0 ? (
+        <GlobalEmptyState />
+      ) : (
+        <ServiceRequestsList
+          requests={data}
+          isLoading={isFetching}
+          meta={meta}
+          onPageChange={handlePageChange}
+        />
+      )}
     </section>
   );
 }
