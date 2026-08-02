@@ -2,7 +2,7 @@ import { ComponentProps } from "react";
 import { twMerge } from "tailwind-merge";
 import { FaCircleCheck } from "react-icons/fa6";
 import { MdOutlineError } from "react-icons/md";
-import { Button } from "../../shadcn/components/ui/button";
+import { Button } from "@/shared/shadcn/components/ui/button";
 
 type ButtonState = "success" | "error";
 type ButtonStateStyle = Record<ButtonState, string>;

@@ -1,9 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { RequireAuth } from '../auth/RequireAuth';
 import { CallbackPage } from '../auth/CallbackPage';
-import { RequestsListPage } from '../modules/requests/pages/RequestsListPage';
 import { RequestDetailPage } from '../modules/requests/pages/RequestDetailPage';
 import { NewRequestPage } from '../modules/requests/pages/NewRequestPage';
+import { RequestsListPage } from '@/modules/requests/pages/RequestListPage';
 
 export function AppRoutes() {
   return (
