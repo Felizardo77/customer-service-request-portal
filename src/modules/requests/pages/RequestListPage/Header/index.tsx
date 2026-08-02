@@ -8,6 +8,7 @@ import AppSelect from "@/shared/components/ui/inputs/Select";
 import { useEffect, useRef, useState } from "react";
 import { FaFilter } from "react-icons/fa6";
 import { IoAdd } from "react-icons/io5";
+import { useNavigate } from "react-router-dom";
 
 interface ServiceRequestsPageHeaderProps {
   searchValue: string;
@@ -18,8 +19,9 @@ export default function ServiceRequestsPageHeader({
   searchValue,
   onSearchChange,
 }: ServiceRequestsPageHeaderProps) {
+  const navigate = useNavigate();
   const searchInputRef = useRef<HTMLInputElement>(null);
-  const [openForm, setOpenForm] = useState<boolean>(false);
+
   const [openFilters, setOpenFilters] = useState<boolean>(false);
   const { sort, setSort } = useServiceRequestsSort();
 
@@ -81,13 +83,12 @@ export default function ServiceRequestsPageHeader({
           <AppButton
             title="Novo pedido"
             className="p-3"
-            onClick={() => setOpenForm(true)}
+            onClick={() => navigate("/requests/new")}
           >
             <IoAdd /> New request
           </AppButton>
         </div>
       </div>
-      {/* <CreateCategorySheet open={openForm} setOpen={setOpenForm} /> */}
       <ServicesRequestsFiltersDialog
         onOpenChange={setOpenFilters}
         open={openFilters}

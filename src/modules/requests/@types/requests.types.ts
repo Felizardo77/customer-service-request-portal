@@ -22,15 +22,6 @@ export interface ServiceRequestDTO {
   meta: ListMetadata;
 }
 
-export interface CreateServiceRequestPayload {
-  title: string;
-  description: string;
-  category: string;
-  priority: ServiceRequestPriority;
-  requesterName: string;
-  requesterEmail: string;
-}
-
 export interface UpdateServiceRequestStatusPayload {
   status: ServiceRequestStatus;
   version: number;
