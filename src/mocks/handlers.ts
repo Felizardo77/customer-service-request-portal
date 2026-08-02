@@ -1,17 +1,19 @@
-import {
-  ServiceRequest,
-} from "@/modules/requests/@types/requests.types";
 import { http, HttpResponse } from "msw";
-import { sampleRequests } from "./data/sampleRequests";
-import { problem } from "./utils/problem";
+import type { ServiceRequest } from "@/modules/requests/@types/requests.types";
+import { listServiceRequestsQuerySchema } from "@/modules/requests/schemas/input/listServiceRequestsQuerySchema";
+import { problem, validationProblem } from "./utils/problem";
 import { filterRequests } from "./utils/filterRequests";
 import { sortRequests } from "./utils/sortRequests";
 import { paginateRequests } from "./utils/paginateRequests";
-import { listServiceRequestsQuerySchema } from "@/modules/requests/schemas/input/listServiceRequestsQuerySchema";
+import { createRequest, getAllRequests, getRequestById, updateRequestStatus } from "./utils/requestStore";
+import { CreateServiceRequestSchema } from "@/modules/requests/schemas/input/createServiceRequestSchema";
 
 // Mock data mirrors the examples in frontend-challenge-api_openapi.yaml.
-// TODO: cover remaining error paths (401/403/409/422/500) as described
-// in the README's "API-mocking approach" section.
+// Persistido em sessionStorage (ver ./utils/requestsStore.ts) para que
+// criar/atualizar um pedido se reflita na listagem e sobreviva a
+// navegação entre páginas.
+// TODO: cover remaining error paths (401/403/500) as described in the
+// README's "API-mocking approach" section.
 
 export const handlers = [
   http.get("*/requests", ({ request }) => {
@@ -19,20 +21,18 @@ export const handlers = [
     const rawParams = Object.fromEntries(url.searchParams);
 
     const validation = listServiceRequestsQuerySchema.safeParse(rawParams);
-
     if (!validation.success) {
       const issue = validation.error.issues[0];
       const detail =
         issue.code === "unrecognized_keys"
           ? `"${issue.keys.join(", ")}" is not a supported query parameter.`
           : `"${issue.path.join(".")}": ${issue.message}`;
-
       return problem(400, "Invalid query parameters", detail);
     }
 
     const { search, status, priority, sort, page, pageSize } = validation.data;
 
-    const filtered = filterRequests(sampleRequests, {
+    const filtered = filterRequests(getAllRequests(), {
       search,
       status,
       priority,
@@ -44,7 +44,7 @@ export const handlers = [
   }),
 
   http.get("*/requests/:requestId", ({ params }) => {
-    const found = sampleRequests.find((r) => r.id === params.requestId);
+    const found = getRequestById(params.requestId as string);
     if (!found) {
       return problem(
         404,
@@ -56,40 +56,57 @@ export const handlers = [
   }),
 
   http.post("*/requests", async ({ request }) => {
-    const payload = (await request.json()) as Partial<ServiceRequest>;
-    const created: ServiceRequest = {
-      id: "REQ-2001",
-      status: "OPEN",
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      version: 1,
-      title: payload.title ?? "",
-      description: payload.description ?? "",
-      category: payload.category ?? "",
-      priority: payload.priority ?? "MEDIUM",
-      requesterName: payload.requesterName ?? "",
-      requesterEmail: payload.requesterEmail ?? "",
-    };
+    let rawBody: unknown;
+    try {
+      rawBody = await request.json();
+    } catch {
+      return problem(400, "Invalid JSON body");
+    }
+
+    const validation = CreateServiceRequestSchema.safeParse(rawBody);
+    if (!validation.success) {
+      return validationProblem(422, "Validation failed", validation.error);
+    }
+
+    const created = createRequest(validation.data);
     return HttpResponse.json(created, { status: 201 });
   }),
 
   http.patch("*/requests/:requestId/status", async ({ params, request }) => {
-    const found = sampleRequests.find((r) => r.id === params.requestId);
-    if (!found) {
-      return problem(
-        404,
-        "Service request not found",
-        `No request with id "${params.requestId}".`,
-      );
+    let payload: { status: ServiceRequest["status"]; version: number };
+    try {
+      payload = (await request.json()) as typeof payload;
+    } catch {
+      return problem(400, "Invalid JSON body");
     }
-    const payload = (await request.json()) as {
-      status: ServiceRequest["status"];
-      version: number;
-    };
-    return HttpResponse.json({
-      ...found,
-      status: payload.status,
-      version: found.version + 1,
-    });
+
+    const result = updateRequestStatus(
+      params.requestId as string,
+      payload.status,
+      payload.version,
+    );
+
+    switch (result.kind) {
+      case "not_found":
+        return problem(
+          404,
+          "Service request not found",
+          `No request with id "${params.requestId}".`,
+        );
+      case "version_conflict":
+        return problem(
+          409,
+          "Version conflict",
+          `Expected version ${payload.version} but current version is ${result.current.version}. Reload and try again.`,
+        );
+      case "invalid_transition":
+        return problem(
+          422,
+          "Invalid status transition",
+          `Cannot transition from "${result.from}" to "${payload.status}".`,
+        );
+      case "ok":
+        return HttpResponse.json(result.data);
+    }
   }),
 ];

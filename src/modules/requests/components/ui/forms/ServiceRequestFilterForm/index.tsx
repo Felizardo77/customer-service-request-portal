@@ -4,13 +4,13 @@ import { twMerge } from "tailwind-merge";
 import { useServiceRequestsFilters } from "@/modules/requests/hooks/filters/useServiceRequestsFilters";
 import { ServicesRequestsFilterParams } from "@/modules/requests/@types/FilterParams";
 import AppSelect from "@/shared/components/ui/inputs/Select";
-import { requestStatusesItems } from "@/modules/requests/constants/RequestStatusesItems";
 import {
   ServiceRequestPriority,
   ServiceRequestStatus,
 } from "@/modules/requests/@types/requests.types";
 import AppButton from "@/shared/components/ui/AppButton";
 import { priorityStatusesItems } from "@/modules/requests/constants/priorityStatusesItems";
+import { requestStatusesItems } from "@/modules/requests/constants/requestStatusesItems";
 
 interface ServiceRequestFiltersFormProps {
   className?: string;
