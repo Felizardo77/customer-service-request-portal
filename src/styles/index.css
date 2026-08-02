@@ -40,7 +40,6 @@
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.15 0.02 255);
 
-  /* PRIMARY (azul) */
   --primary: oklch(0.55 0.18 258);
   --primary-foreground: oklch(0.98 0.005 250);
 

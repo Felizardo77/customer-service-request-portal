@@ -1,21 +1,10 @@
-import { apiClient } from '../../shared/lib/axios';
-import type {
-  CreateServiceRequestPayload,
-  ListServiceRequestsParams,
-  ServiceRequest,
-  ServiceRequestPage,
-  UpdateServiceRequestStatusPayload,
-} from './requests.types';
-
-// Thin wrapper around the endpoints described in
-// frontend-challenge-api_openapi.yaml. Keeping this isolated from the
-// UI/query layer makes it easy to swap axios for fetch, or to generate
-// this file from the spec later.
+import { apiClient } from '../../../shared/lib/axios';
+import { CreateServiceRequestPayload, ListServiceRequestsParams, ServiceRequest, ServiceRequestDTO, UpdateServiceRequestStatusPayload } from '../@types/requests.types';
 
 export async function listServiceRequests(
   params: ListServiceRequestsParams,
-): Promise<ServiceRequestPage> {
-  const { data } = await apiClient.get<ServiceRequestPage>('/requests', { params });
+): Promise<ServiceRequestDTO> {
+  const { data } = await apiClient.get<ServiceRequestDTO>('/requests', { params });
   return data;
 }
 
