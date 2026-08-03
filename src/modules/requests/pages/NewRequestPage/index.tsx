@@ -4,7 +4,7 @@ import BreadcrumbComponent from "@/shared/components/ui/Breadcrumb";
 import { useNavigate } from "react-router-dom";
 
 export function NewRequestPage() {
-    const navigate = useNavigate()
+  const navigate = useNavigate();
   const strategy = useCreateServiceRequestStrategy(() => navigate("/"));
   return (
     <section className="flex w-full min-h-screen">
