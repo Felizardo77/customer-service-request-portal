@@ -37,6 +37,7 @@ export default function ServiceRequestsPageHeader({
       <div className="flex justify-between flex-col md:flex-row gap-2">
         <div className="flex items-center gap-2">
           <SearchBar
+            id="searchbar"
             placeholder="Pesquisar pedidos de assistência..."
             className="rounded-md h-8 flex items-center w-full md:max-w-md"
             defaultValue={searchValue}

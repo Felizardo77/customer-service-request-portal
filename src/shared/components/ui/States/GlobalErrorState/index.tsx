@@ -9,7 +9,7 @@ interface ErrorStateProps {
   stateText?: React.ReactNode;
   stateActions?: React.ReactNode;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  onReload ?: any;
+  onReload?: any;
 }
 
 export default function GlobalErrorState({
@@ -34,7 +34,9 @@ export default function GlobalErrorState({
           {stateActions ? (
             stateActions
           ) : (
-            <AppButton onClick={onReload}>Tentar novamente </AppButton>
+            <AppButton id="retry" role="button" onClick={onReload}>
+              Tentar novamente{" "}
+            </AppButton>
           )}
         </div>
       </div>
