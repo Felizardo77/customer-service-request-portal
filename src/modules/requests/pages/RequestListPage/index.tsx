@@ -12,6 +12,9 @@ import ServiceRequestsList from "./List";
 import ServiceRequestsPageHeader from "./Header";
 import { useDebounce } from "@/shared/hooks/useDebounce";
 import { Spinner } from "@/shared/shadcn/components/ui/spinner";
+import { ErrorFormatter } from "@/shared/api/formatters/errorFormatter";
+import type { ApiError } from "@/mocks/utils/problem";
+import type { AxiosError } from "axios";
 
 export function RequestsListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -57,6 +60,17 @@ export function RequestsListPage() {
     setSearchParams(next);
   }
 
+  const errorMessage =
+    error instanceof Error
+      ? ErrorFormatter.format(
+          (error as AxiosError<ApiError>).response?.data ?? {
+            title: error.message,
+            status: String((error as AxiosError).response?.status ?? 0),
+            detail: error.message,
+          },
+        )
+      : "Erro inesperado.";
+
   return (
     <section>
       <h1 className="mb-4 text-xl font-semibold text-slate-900">
@@ -80,7 +94,7 @@ export function RequestsListPage() {
           onReload={() => window.location.reload()}
           stateText={
             <p role="alert" className="text-foreground">
-              Não foi possível carregar os pedidos: {(error as Error).message}
+              {errorMessage}
             </p>
           }
         />
