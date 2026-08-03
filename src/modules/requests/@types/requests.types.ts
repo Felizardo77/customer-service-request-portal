@@ -1,7 +1,4 @@
-// Hand-written mirror of the schemas defined in
-// frontend-challenge-api_openapi.yaml. For a larger project, generate this
-// file automatically instead (see README: "API-mocking approach" /
-// "Technology choices" — e.g. `openapi-typescript`).
+import { ListMetadata } from "@/shared/@types/ListMetadata";
 
 export type ServiceRequestStatus = 'OPEN' | 'IN_PROGRESS' | 'RESOLVED' | 'CLOSED';
 export type ServiceRequestPriority = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
@@ -20,21 +17,9 @@ export interface ServiceRequest {
   version: number;
 }
 
-export interface ServiceRequestPage {
+export interface ServiceRequestDTO {
   items: ServiceRequest[];
-  page: number;
-  pageSize: number;
-  total: number;
-  totalPages: number;
-}
-
-export interface CreateServiceRequestPayload {
-  title: string;
-  description: string;
-  category: string;
-  priority: ServiceRequestPriority;
-  requesterName: string;
-  requesterEmail: string;
+  meta: ListMetadata;
 }
 
 export interface UpdateServiceRequestStatusPayload {
@@ -52,7 +37,6 @@ export interface ListServiceRequestsParams {
   pageSize?: number;
 }
 
-// RFC 7807 problem document — every error response uses this shape.
 export interface ProblemDetails {
   type?: string;
   title: string;

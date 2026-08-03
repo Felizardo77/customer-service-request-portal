@@ -1,8 +1,9 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { RequireAuth } from '../auth/RequireAuth';
-import { RequestsListPage } from '../modules/requests/pages/RequestsListPage';
+import { CallbackPage } from '../auth/CallbackPage';
 import { RequestDetailPage } from '../modules/requests/pages/RequestDetailPage';
 import { NewRequestPage } from '../modules/requests/pages/NewRequestPage';
+import { RequestsListPage } from '@/modules/requests/pages/RequestListPage';
 
 export function AppRoutes() {
   return (
@@ -31,8 +32,7 @@ export function AppRoutes() {
           </RequireAuth>
         }
       />
-      {/* react-oidc-context lands here after a successful sign-in redirect */}
-      <Route path="/callback" element={<Navigate to="/" replace />} />
+      <Route path="/callback" element={<CallbackPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
