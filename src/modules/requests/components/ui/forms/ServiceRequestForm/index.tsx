@@ -56,10 +56,10 @@ export default function ServiceRequestForm({
       {isFieldVisible("title") && (
         <div className="flex flex-col gap-2">
           <Input
-            label="Title"
+            label="Título"
             required={required_fields?.["title"]}
             variant={fieldVariant}
-            placeholder="Client service request title"
+            placeholder="Título do pedido do cliente"
             disabled={isFieldDisabled("title")}
             {...register("title")}
           />
@@ -71,9 +71,9 @@ export default function ServiceRequestForm({
       {isFieldVisible("description") && (
         <div className="flex flex-col gap-2">
           <AppTextArea
-            label="Description"
+            label="Descrição"
             required={required_fields?.["description"]}
-            placeholder="Describe here the client request"
+            placeholder="Descreva aqui o pedido do cliente"
             variant={fieldVariant}
             disabled={isFieldDisabled("description")}
             {...register("description")}
@@ -86,10 +86,10 @@ export default function ServiceRequestForm({
       {isFieldVisible("Category") && (
         <div className="flex flex-col gap-2">
           <Input
-            label="category"
+            label="Categoria"
             required={required_fields?.["category"]}
             variant={fieldVariant}
-            placeholder="category"
+            placeholder="Categoria"
             disabled={isFieldDisabled("category")}
             {...register("category")}
           />
@@ -105,8 +105,8 @@ export default function ServiceRequestForm({
             control={control}
             render={({ field }) => (
               <AppSelect
-                label="Request priority"
-                placeholder="Select request priority"
+                label="Prioridade do pedido"
+                placeholder="Selecione a prioridade do pedido"
                 items={priorityStatusesItems}
                 defaultValue="LOW"
                 value={field.value ?? undefined}
@@ -125,10 +125,10 @@ export default function ServiceRequestForm({
       {isFieldVisible("requesterName") && (
         <div className="flex flex-col gap-2">
           <Input
-            label="Requester name"
+            label="Nome do cliente"
             required={required_fields?.["requesterName"]}
             variant={fieldVariant}
-            placeholder="Requester name"
+            placeholder="Nome do cliente"
             disabled={isFieldDisabled("requesterName")}
             {...register("requesterName")}
           />
@@ -142,10 +142,10 @@ export default function ServiceRequestForm({
       {isFieldVisible("requesterEmail") && (
         <div className="flex flex-col gap-2">
           <Input
-            label="Requester email"
+            label="Email do cliente"
             required={required_fields?.["requesterEmail"]}
             variant={fieldVariant}
-            placeholder="Requester email"
+            placeholder="Email do cliente"
             disabled={isFieldDisabled("requesterEmail")}
             {...register("requesterEmail")}
           />

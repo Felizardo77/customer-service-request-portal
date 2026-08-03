@@ -1,6 +1,8 @@
 import { HttpResponse } from "msw";
 import { ZodError } from "zod";
 
+export type ApiError = { title: string; status: number | string; detail?: string };
+
 /**
  * Returns error message
  * @param status
@@ -11,7 +13,6 @@ import { ZodError } from "zod";
 export function problem(status: number, title: string, detail?: string) {
   return HttpResponse.json({ title, status, detail }, { status });
 }
-
 
 export function validationProblem(
   status: number,

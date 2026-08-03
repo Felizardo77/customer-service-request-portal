@@ -1,10 +1,10 @@
 import { ServiceRequestStatus } from "../../../@types/requests.types";
 
 const LABELS: Record<ServiceRequestStatus, string> = {
-  OPEN: 'Open',
-  IN_PROGRESS: 'In progress',
-  RESOLVED: 'Resolved',
-  CLOSED: 'Closed',
+  OPEN: 'Aberto',
+  IN_PROGRESS: 'Em progresso',
+  RESOLVED: 'Resolvido',
+  CLOSED: 'Fechado',
 };
 
 const COLORS: Record<ServiceRequestStatus, string> = {

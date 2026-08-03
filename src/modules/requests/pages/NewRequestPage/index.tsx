@@ -11,12 +11,12 @@ export function NewRequestPage() {
       <section className="flex flex-col justify-center w-120 mx-auto">
         <BreadcrumbComponent
           items={[
-            { label: "Requests", href: "/" },
-            { label: "Create request", href: "/requests/new" },
+            { label: "Pedidos", href: "/" },
+            { label: "Criar pedido", href: "/requests/new" },
           ]}
         />
         <h1 className="mb-4 text-xl font-semibold text-slate-900">
-          New service request
+          Novo pedido de assistência
         </h1>
         <ServiceRequestForm className="w-full" strategy={strategy} />
       </section>

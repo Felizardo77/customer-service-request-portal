@@ -4,13 +4,14 @@ import { sampleRequests } from "../data/sampleRequests";
 const STORAGE_KEY = "msw:service-requests";
 
 /**
- * Persiste os pedidos em sessionStorage para simular uma base de dados
- * real durante o desenvolvimento: criar/atualizar um pedido reflete-se
- * na listagem, e sobrevive a navegação entre páginas (mas não a um
- * refresh completo de sessão/aba nova, que é o comportamento esperado
- * de sessionStorage — se quiseres persistência entre sessões, troca
- * para localStorage).
+ * Persists service requests in sessionStorage to simulate a real database
+ * during development. This ensures creating or updating a request is 
+ * reflected in listings and survives page navigation.
+ * 
+ * Note: Data will clear upon closing the tab/session per sessionStorage 
+ * behavior. Switch to localStorage if cross-session persistence is required.
  */
+
 function readStore(): ServiceRequest[] {
   try {
     const raw = sessionStorage.getItem(STORAGE_KEY);
@@ -20,8 +21,6 @@ function readStore(): ServiceRequest[] {
     }
     return JSON.parse(raw) as ServiceRequest[];
   } catch {
-    // sessionStorage indisponível (ex: ambiente de testes sem DOM) ou
-    // conteúdo corrompido — cai para os dados de seed em memória.
     return [...sampleRequests];
   }
 }
@@ -30,7 +29,7 @@ function writeStore(requests: ServiceRequest[]): void {
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
   } catch {
-    // Ignora silenciosamente — não é crítico para o mock funcionar.
+    // ignores
   }
 }
 

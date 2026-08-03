@@ -60,7 +60,7 @@ export function RequestsListPage() {
   return (
     <section>
       <h1 className="mb-4 text-xl font-semibold text-slate-900">
-        Services Requests
+        Pedidos de assistência
       </h1>
 
       <ServiceRequestsPageHeader

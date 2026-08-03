@@ -38,7 +38,7 @@ export function useUpdateServiceRequestStatusStrategy(
       } catch (error: any) {
         //Setar o error on from
         const { title } = error.response?.data || {};
-        setError("root", { message: title || "Internal error on server" });
+        setError("root", { message: title || "Erro interno do servidor" });
       }
     },
   };

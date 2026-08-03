@@ -41,7 +41,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.title || "",
     id: "title",
-    meta: { label: "Title" },
+    meta: { label: "Título" },
     header: ({ column }) => {
       return (
         <Button
@@ -49,7 +49,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Title
+          Título
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -69,7 +69,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.requesterName || "",
     id: "requesterName",
-    meta: { label: "Client" },
+    meta: { label: "Cliente" },
     header: ({ column }) => {
       return (
         <Button
@@ -77,7 +77,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Client
+          Cliente
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -97,7 +97,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.category || "",
     id: "category",
-    meta: { label: "Category" },
+    meta: { label: "Categoria" },
     header: ({ column }) => {
       return (
         <Button
@@ -105,7 +105,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Category
+          Categoria
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (
@@ -125,8 +125,8 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.priority || "",
     id: "priority",
-    meta: { label: "Priority" },
-    header: "Priority",
+    meta: { label: "Prioridade" },
+    header: "Prioridade",
     cell: ({ row }) => {
       const priority = row.original?.priority;
       return (
@@ -141,8 +141,8 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.status || "",
     id: "status",
-    meta: { label: "status" },
-    header: "Status",
+    meta: { label: "Estado" },
+    header: "Estado",
     cell: ({ row }) => {
       const status = row.original?.status;
       return (
@@ -157,7 +157,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
   {
     accessorFn: (row) => row?.createdAt || "",
     id: "createdAt",
-    meta: { label: "Created at" },
+    meta: { label: "Criado em" },
     header: ({ column }) => {
       return (
         <Button
@@ -165,7 +165,7 @@ export const ServiceRequestsColumns: ColumnDef<ServiceRequest>[] = [
           className="-ml-4 bg-transparent font-semibold"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Created at
+          Criado em
           {column.getIsSorted() === "asc" ? (
             <GoArrowUp className="ml-2 h-4 w-4" />
           ) : (

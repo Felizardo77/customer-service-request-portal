@@ -85,7 +85,7 @@ export default function ServiceRequestsPageHeader({
             className="p-3"
             onClick={() => navigate("/requests/new")}
           >
-            <IoAdd /> New request
+            <IoAdd /> Novo pedido
           </AppButton>
         </div>
       </div>

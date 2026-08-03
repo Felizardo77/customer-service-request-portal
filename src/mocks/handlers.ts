@@ -9,14 +9,36 @@ import { createRequest, getAllRequests, getRequestById, updateRequestStatus } fr
 import { CreateServiceRequestSchema } from "@/modules/requests/schemas/input/createServiceRequestSchema";
 
 // Mock data mirrors the examples in frontend-challenge-api_openapi.yaml.
-// Persistido em sessionStorage (ver ./utils/requestsStore.ts) para que
-// criar/atualizar um pedido se reflita na listagem e sobreviva a
-// navegação entre páginas.
-// TODO: cover remaining error paths (401/403/500) as described in the
-// README's "API-mocking approach" section.
+// Data is persisted in sessionStorage (see ./utils/requestStore.ts)
+// to ensure created/updated requests reflect in listings and survive
+// page navigation.
+
+function forcedErrorResponse(request: Request) {
+  const url = new URL(request.url);
+  const forcedStatus =
+    request.headers.get("x-mock-error") ?? url.searchParams.get("mockError");
+
+  switch (forcedStatus) {
+    case "401":
+      return problem(401, "Unauthorized", "Authentication is required.");
+    case "403":
+      return problem(
+        403,
+        "Forbidden",
+        "You do not have permission to access this resource.",
+      );
+    case "500":
+      return problem(500, "Internal Server Error", "An unexpected server error occurred.");
+    default:
+      return null;
+  }
+}
 
 export const handlers = [
   http.get("*/requests", ({ request }) => {
+    const forcedError = forcedErrorResponse(request);
+    if (forcedError) return forcedError;
+
     const url = new URL(request.url);
     const rawParams = Object.fromEntries(url.searchParams);
 
@@ -43,7 +65,10 @@ export const handlers = [
     return HttpResponse.json(responseBody);
   }),
 
-  http.get("*/requests/:requestId", ({ params }) => {
+  http.get("*/requests/:requestId", ({ params, request }) => {
+    const forcedError = forcedErrorResponse(request);
+    if (forcedError) return forcedError;
+
     const found = getRequestById(params.requestId as string);
     if (!found) {
       return problem(
@@ -56,6 +81,9 @@ export const handlers = [
   }),
 
   http.post("*/requests", async ({ request }) => {
+    const forcedError = forcedErrorResponse(request);
+    if (forcedError) return forcedError;
+
     let rawBody: unknown;
     try {
       rawBody = await request.json();
@@ -73,6 +101,9 @@ export const handlers = [
   }),
 
   http.patch("*/requests/:requestId/status", async ({ params, request }) => {
+    const forcedError = forcedErrorResponse(request);
+    if (forcedError) return forcedError;
+
     let payload: { status: ServiceRequest["status"]; version: number };
     try {
       payload = (await request.json()) as typeof payload;

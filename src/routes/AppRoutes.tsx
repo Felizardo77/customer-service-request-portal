@@ -32,7 +32,6 @@ export function AppRoutes() {
           </RequireAuth>
         }
       />
-      {/* react-oidc-context lands here after a successful sign-in redirect */}
       <Route path="/callback" element={<CallbackPage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

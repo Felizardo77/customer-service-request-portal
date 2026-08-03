@@ -14,7 +14,7 @@ export function useCreateServiceRequest(
       return createServiceRequest(variables.data);
     },
     onSuccess: () => {
-      toast.success("Client request added successfuly!");
+      toast.success("Pedido criado com sucesso!");
       if (reset) reset();
       if (onSuccessChange) onSuccessChange();
       queryClient.invalidateQueries({ queryKey: ["service-requests"] });

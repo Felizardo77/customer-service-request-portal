@@ -1,18 +1,18 @@
 export const priorityStatusesItems = [
   {
     value: "LOW",
-    label: "Low",
+    label: "Baixa",
   },
   {
     value: "MEDIUM",
-    label: "Medium",
+    label: "Média",
   },
   {
     value: "HIGH",
-    label: "High",
+    label: "Alta",
   },
   {
     value: "CRITICAL",
-    label: "Critical",
+    label: "Crítica",
   },
 ];

@@ -68,8 +68,8 @@ export default function ServiceRequestFiltersForm({
       onSubmit={handleSubmit}
     >
       <AppSelect
-        label="Status"
-        placeholder="Request status"
+        label="Estado"
+        placeholder="Estado do pedido"
         items={[{ value: "__all__", label: "Todos" }, ...requestStatusesItems]}
         value={localFilters.status ?? allValue}
         onValueChange={(value) =>
@@ -81,8 +81,8 @@ export default function ServiceRequestFiltersForm({
         }
       />
       <AppSelect
-        label="Priority"
-        placeholder="Priority"
+        label="Prioridade"
+        placeholder="Prioridade"
         items={[{ value: "__all__", label: "Todos" }, ...priorityStatusesItems]}
         value={localFilters.priority ?? allValue}
         onValueChange={(value) =>
