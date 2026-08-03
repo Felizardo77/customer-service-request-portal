@@ -1,5 +1,6 @@
 "use client";
 import { ServiceRequest } from "@/modules/requests/@types/requests.types";
+import UpdateRequestStatusDialog from "@/modules/requests/components/ui/dialogs/UpdateRequestStatusDialog";
 import { Button } from "@/shared/shadcn/components/ui/button";
 import {
   DropdownMenu,
@@ -8,9 +9,14 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/shared/shadcn/components/ui/dropdown-menu";
-import { MoreHorizontal, MoreVertical } from "lucide-react";
+import {
+  EyeIcon,
+  MoreHorizontal,
+  MoreVertical,
+  RefreshCcw,
+} from "lucide-react";
 import { useState } from "react";
-import { AiFillEdit } from "react-icons/ai";
+import { useNavigate } from "react-router-dom";
 
 interface ServiceRequestActionsProps {
   request: ServiceRequest;
@@ -21,7 +27,8 @@ export default function ServiceRequestActions({
   request,
   orientation,
 }: ServiceRequestActionsProps) {
-  const [openEdit, setOpenEdit] = useState<boolean>(false);
+  const [openUpdateStatus, setOpenUpdateStatus] = useState<boolean>(false);
+  const navigate = useNavigate();
   return (
     <div>
       <DropdownMenu>
@@ -35,23 +42,31 @@ export default function ServiceRequestActions({
             )}
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="min-w-30">
+        <DropdownMenuContent align="end" className="min-w-40">
           <DropdownMenuLabel>Ações</DropdownMenuLabel>
           <DropdownMenuItem
-            title={"Editar pedido"}
+            title={"Actualizar estado"}
             className="cursor-pointer text-foreground hover:bg-foreground/10 bg-transparent bg-none transition-all duration-200"
-            onClick={() => setOpenEdit(true)}
+            onClick={() => setOpenUpdateStatus(true)}
           >
-            <AiFillEdit className="" /> Editar
+            <RefreshCcw className="" /> Actualizar Estado
+          </DropdownMenuItem>
+          <DropdownMenuItem
+            title={"Actualizar estado"}
+            className="cursor-pointer text-foreground hover:bg-foreground/10 bg-transparent bg-none transition-all duration-200"
+            onClick={() => navigate(`/requests/${request.id}`)}
+          >
+            <EyeIcon className="" />
+            Ver detalhes
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
-      {/* <UpdateProductSheet
-        product={product}
-        open={openEdit}
-        setOpen={setOpenEdit}
-      /> */}
+      <UpdateRequestStatusDialog
+        initialData={request}
+        open={openUpdateStatus}
+        setOpen={setOpenUpdateStatus}
+      />
     </div>
   );
 }

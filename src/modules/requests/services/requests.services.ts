@@ -1,6 +1,7 @@
 import { apiClient } from '../../../shared/lib/axios';
-import { ListServiceRequestsParams, ServiceRequest, ServiceRequestDTO, UpdateServiceRequestStatusPayload } from '../@types/requests.types';
+import { ListServiceRequestsParams, ServiceRequest, ServiceRequestDTO } from '../@types/requests.types';
 import { TCreateServiceRequestPayload } from '../schemas/input/createServiceRequestSchema';
+import { TUpdateServiceRequestStatusPayload } from '../schemas/input/updateServiceRequestStatusSchema';
 
 export async function listServiceRequests(
   params: ListServiceRequestsParams,
@@ -18,13 +19,12 @@ export async function createServiceRequest(
   payload: TCreateServiceRequestPayload,
 ): Promise<ServiceRequest> {
   const { data } = await apiClient.post<ServiceRequest>('/requests', payload);
-  console.log(data)
   return data;
 }
 
 export async function updateServiceRequestStatus(
   requestId: string,
-  payload: UpdateServiceRequestStatusPayload,
+  payload: TUpdateServiceRequestStatusPayload,
 ): Promise<ServiceRequest> {
   const { data } = await apiClient.patch<ServiceRequest>(
     `/requests/${requestId}/status`,
