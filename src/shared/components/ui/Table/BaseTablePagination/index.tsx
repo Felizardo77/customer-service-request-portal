@@ -32,7 +32,6 @@ export default function BaseTablePagination({
         size="sm"
         onClick={() => {
           table.nextPage();
-          console.log("Next")
         }}
         disabled={!table.getCanNextPage()}
         className="cursor-pointer"

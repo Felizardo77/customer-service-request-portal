@@ -1,18 +1,18 @@
 export const requestStatusesItems = [
   {
     value: "OPEN",
-    label: "Open",
+    label: "Aberto",
   },
   {
     value: "IN_PROGRESS",
-    label: "In Progress",
+    label: "Em progresso",
   },
   {
     value: "RESOLVED",
-    label: "Resolved",
+    label: "Resolvido",
   },
   {
     value: "CLOSED",
-    label: "Closed",
+    label: "Fechado",
   },
 ];

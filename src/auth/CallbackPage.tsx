@@ -5,15 +5,16 @@ import { useAuth } from 'react-oidc-context';
 /**
  * Dedicated route for the OIDC redirect_uri (/callback).
  *
- * Important: this must NOT navigate away immediately. react-oidc-context
- * needs the `code`/`state` query params to still be present in the URL
- * when it processes the sign-in callback. Navigating away too early
- * (e.g. a bare `<Navigate to="/" replace />` on this route) strips those
- * params first and causes an infinite redirect loop back to the OIDC
- * provider's consent screen.
- *
- * Instead, we wait for `auth.isLoading` to settle before redirecting.
+ * Important: Do NOT navigate away immediately. The react-oidc-context 
+ * provider requires the `code` and `state` query parameters to remain 
+ * present in the URL while processing the sign-in callback. 
+ * 
+ * Navigating away prematurely (e.g., using a bare `<Navigate to="/" replace />`) 
+ * strips these parameters, causing an infinite redirect loop back to the 
+ * OIDC provider's consent screen. Instead, wait for `auth.isLoading` to settle 
+ * before triggering the redirect.
  */
+
 export function CallbackPage() {
   const auth = useAuth();
   const navigate = useNavigate();

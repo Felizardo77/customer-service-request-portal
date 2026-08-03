@@ -6,8 +6,8 @@ export interface SortItem {
 }
 
 export const requestSortItems: SortItem[] = [
-  { value: "-createdAt", label: "Newest first" },
-  { value: "createdAt", label: "Oldest first" },
-  { value: "-priority", label: "Priority: highest first" },
-  { value: "priority", label: "Priority: lowest first" },
+  { value: "-createdAt", label: "Mais recentes primeiro" },
+  { value: "createdAt", label: "Mais antigos primeiro" },
+  { value: "-priority", label: "Prioridade: mais alta primeiro" },
+  { value: "priority", label: "Prioridade: mais baixa primeiro" },
 ];

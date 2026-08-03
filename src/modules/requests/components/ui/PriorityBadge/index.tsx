@@ -1,10 +1,10 @@
 import { ServiceRequestPriority } from "@/modules/requests/@types/requests.types";
 
 const LABELS: Record<ServiceRequestPriority, string> = {
-  LOW: "Low",
-  MEDIUM: "Medium",
-  CRITICAL: "Critical",
-  HIGH: "High",
+  LOW: "Baixa",
+  MEDIUM: "Média",
+  CRITICAL: "Crítica",
+  HIGH: "Alta",
 };
 
 const COLORS: Record<ServiceRequestPriority, string> = {

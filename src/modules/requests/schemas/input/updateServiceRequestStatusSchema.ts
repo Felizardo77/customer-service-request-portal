@@ -2,9 +2,9 @@ import z from "zod";
 
 export const UpdateServiceRequestStatusSchema = z.object({
   status: z.enum(["OPEN", "IN_PROGRESS", "RESOLVED", "CLOSED"], {
-    message: "Select a valid priority!",
+    message: "Selecione um estado válido!",
   }),
-  version: z.coerce.number().min(1, "Version is required!"),
+  version: z.coerce.number().min(1, "A versão é obrigatória!"),
   note: z.string().optional(),
 });
 

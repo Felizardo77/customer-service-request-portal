@@ -34,7 +34,7 @@ export function UserAvatar({
 
   return (
     <Avatar className={className} title={userName}>
-      <AvatarImage src={userPicture} alt="@shadcn" />
+      <AvatarImage src={userPicture} alt={userName} />
       <AvatarFallback className="bg-primary text-white">
         {userInitials}
       </AvatarFallback>

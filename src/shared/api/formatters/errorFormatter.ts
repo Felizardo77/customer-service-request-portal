@@ -1,16 +1,14 @@
+import type { ApiError } from "@/mocks/utils/problem";
 import { ERROR_MAP } from "@/shared/constants/apiErrorMapConfig";
-import { AxiosError } from "axios";
 
 export class ErrorFormatter {
-  static format(error: AxiosError): string {
-    const status = error.response?.status;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const data = error.response?.data as any;
+  static format(error: ApiError): string {
+    const status = Number(error.status);
 
-    if (status === 500 || !data?.message) {
+    if (status === 500) {
       return ERROR_MAP[status || 0] || "Erro inesperado.";
     }
 
-    return data.message;
+    return error.detail || error.title || ERROR_MAP[status || 0] || "Erro inesperado.";
   }
 }

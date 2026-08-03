@@ -11,6 +11,7 @@ import { useAuth } from 'react-oidc-context';
  *   what produces an infinite bounce to the provider's consent screen
  *   when something about the callback processing is broken.
  */
+
 export function RequireAuth({ children }: PropsWithChildren) {
   const auth = useAuth();
   const hasAttemptedSignIn = useRef(false);

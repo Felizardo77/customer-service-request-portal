@@ -80,9 +80,9 @@ export default function ServiceRequestStatusForm({
       {isFieldVisible("note") && (
         <div className="flex flex-col gap-2">
           <AppTextArea
-            label="Comentarios"
+            label="Comentários"
             required={required_fields?.["note"]}
-            placeholder="Descreva as suas alerações!"
+            placeholder="Descreva as suas alterações"
             variant={fieldVariant}
             disabled={isFieldDisabled("note")}
             {...register("note")}
@@ -95,7 +95,7 @@ export default function ServiceRequestStatusForm({
       {isFieldVisible("version") && (
         <div className="flex flex-col gap-2">
           <Input
-            label="version"
+            label="Versão"
             required={required_fields?.["version"]}
             variant={fieldVariant}
             placeholder="Versão"

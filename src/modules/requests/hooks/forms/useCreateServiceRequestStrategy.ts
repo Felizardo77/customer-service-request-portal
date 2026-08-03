@@ -1,6 +1,9 @@
 import { getRequiredFieldsMap } from "@/shared/hooks/getSchemaRequiredFields";
 import { ServiceRequestFormStrategy } from "../../interfaces/ServiceRequestFormStrategy";
-import { CreateServiceRequestSchema, TCreateServiceRequestPayload } from "../../schemas/input/createServiceRequestSchema";
+import {
+  CreateServiceRequestSchema,
+  TCreateServiceRequestPayload,
+} from "../../schemas/input/createServiceRequestSchema";
 import { useCreateServiceRequest } from "../mutations/useCreateServiceRequest";
 import { useServiceRequestForm } from "./useServiceRequestForm";
 
@@ -13,9 +16,9 @@ export function useCreateServiceRequestStrategy(
   const { mutateAsync } = useCreateServiceRequest(reset, onSuccessChange);
 
   return {
-    title: "Regist a new service request",
-    buttonLabel: "Submit",
-    submitingLabel: "Sumbitting...",
+    title: "Criar novo pedido de assistência",
+    buttonLabel: "Criar pedido",
+    submitingLabel: "A criar pedido...",
     schema: CreateServiceRequestSchema,
     form: form,
     required_fields: getRequiredFieldsMap(CreateServiceRequestSchema),
@@ -26,12 +29,9 @@ export function useCreateServiceRequestStrategy(
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
       } catch (error: any) {
         //Setar o error on from
-        const { field, message } = error.response?.data || {};
-        if (field) {
-          setError(field, { message });
-        } else {
-          setError("root", { message: message || "Internal error on server" });
-        }
+        const { title, status } = error.response?.data || {};
+        console.error(title + " status: " + status);
+        setError("root", { message: title || "Erro interno do servidor" });
       }
     },
   };
