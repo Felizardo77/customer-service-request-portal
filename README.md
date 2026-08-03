@@ -239,16 +239,9 @@ nem caso de uso claro para ela neste momento, mas o suporte já existe no
 mock (`sortRequests.ts`) caso seja necessário no futuro.
 
 ## Limitações conhecidas
-
-- Cenários de erro `401`/`403`/`500` ainda não têm handlers dedicados no
-  mock (`src/mocks/handlers.ts`) — atualmente cobertos apenas `400`
-  (parâmetros inválidos), `404` (pedido inexistente), `409` (conflito de
-  versão) e `422` (validação/transição de estado inválida).
 - A persistência dos pedidos em `sessionStorage` simula uma base de dados
   apenas para fins de desenvolvimento/demonstração — reinicia ao abrir uma
   nova aba/sessão do browser (por design; ver `requestStore.ts`).
 - O componente de tabela (`OffsetDataTable`) suporta paginação manual
   (server-side) e client-side no mesmo componente; este projeto usa apenas
   o modo manual, dado que a API pagina no servidor.
-- Interface disponível apenas em português; os dados de exemplo mantêm-se
-  em inglês intencionalmente (ver "Abordagem de mocking da API").
